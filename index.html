@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DogWorld – Dein Ratgeber für Hunderassen</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:    #e07b39;
+      --brand-dk: #c4612a;
+      --dark:     #1a1a2e;
+      --mid:      #2c2c54;
+      --light:    #f5f0ea;
+      --text:     #333;
+      --muted:    #666;
+      --white:    #fff;
+      --radius:   12px;
+      --shadow:   0 8px 32px rgba(0,0,0,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(26,26,46,.95);
+      backdrop-filter: blur(8px);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { color: var(--brand); font-size: 1.4rem; font-weight: 800; text-decoration: none; }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--brand); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(135deg, rgba(26,26,46,.88) 0%, rgba(44,44,84,.7) 100%),
+        url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 4rem 1.5rem;
+    }
+    .hero-inner { max-width: 700px; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--brand); color: var(--white);
+      font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: .35rem .9rem; border-radius: 20px; margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900; color: var(--white); line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em { color: var(--brand); font-style: normal; }
+    .hero p {
+      font-size: 1.15rem; color: rgba(255,255,255,.82);
+      max-width: 520px; margin: 0 auto 2rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brand); color: var(--white);
+      padding: .85rem 2.2rem; border-radius: 50px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(224,123,57,.4);
+    }
+    .btn:hover { background: var(--brand-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224,123,57,.45); }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-align: center; font-size: .8rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--brand); margin-bottom: .6rem;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 800; color: var(--dark); margin-bottom: .75rem;
+    }
+    .section-sub {
+      text-align: center; color: var(--muted);
+      max-width: 560px; margin: 0 auto 3rem;
+    }
+
+    /* ── STATS ── */
+    .stats { background: var(--dark); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 1.5rem; text-align: center;
+    }
+    .stat-num { font-size: 2.8rem; font-weight: 900; color: var(--brand); }
+    .stat-desc { color: rgba(255,255,255,.65); font-size: .9rem; margin-top: .25rem; }
+
+    /* ── BREEDS GRID ── */
+    .breeds { background: var(--light); }
+    .breeds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .breed-card {
+      background: var(--white); border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .breed-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,.15); }
+    .breed-img {
+      width: 100%; height: 200px; object-fit: cover;
+      background: #ddd;
+    }
+    .breed-body { padding: 1.25rem; }
+    .breed-tag {
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--brand);
+      background: rgba(224,123,57,.12); padding: .2rem .6rem;
+      border-radius: 20px; margin-bottom: .6rem; display: inline-block;
+    }
+    .breed-body h3 { font-size: 1.15rem; font-weight: 800; color: var(--dark); margin-bottom: .4rem; }
+    .breed-body p { font-size: .88rem; color: var(--muted); }
+    .breed-traits { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+    .trait {
+      font-size: .72rem; background: var(--light); color: var(--text);
+      padding: .2rem .55rem; border-radius: 20px; border: 1px solid #e0d8cf;
+    }
+
+    /* ── WHY ── */
+    .why-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 2rem;
+    }
+    .why-item { text-align: center; }
+    .why-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(224,123,57,.12); margin: 0 auto 1rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+    }
+    .why-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .4rem; color: var(--dark); }
+    .why-item p { font-size: .88rem; color: var(--muted); }
+
+    /* ── LEAD FORM ── */
+    .lead { background: var(--dark); }
+    .lead-box {
+      max-width: 540px; margin: 0 auto;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius); padding: 2.5rem 2rem;
+    }
+    .lead .section-title { color: var(--white); }
+    .lead .section-sub { color: rgba(255,255,255,.6); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.75); }
+    input {
+      padding: .75rem 1rem; border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08); color: var(--white);
+      font-size: .95rem; outline: none;
+      transition: border-color .2s, background .2s;
+    }
+    input::placeholder { color: rgba(255,255,255,.3); }
+    input:focus { border-color: var(--brand); background: rgba(255,255,255,.12); }
+    .btn-submit {
+      width: 100%; padding: .9rem; border: none; cursor: pointer;
+      font-size: 1rem; font-weight: 700;
+      background: var(--brand); color: var(--white);
+      border-radius: 8px; margin-top: .5rem;
+      transition: background .2s, transform .15s;
+    }
+    .btn-submit:hover { background: var(--brand-dk); transform: translateY(-1px); }
+    .form-note { font-size: .75rem; color: rgba(255,255,255,.35); text-align: center; margin-top: .75rem; }
+    #form-success {
+      display: none; text-align: center; padding: 1.5rem;
+      color: #6ee7b7; font-weight: 600; font-size: 1rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,.4);
+      text-align: center; padding: 1.5rem;
+      font-size: .82rem;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+
+    /* ── RESPONSIVE NAV ── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Dog<span>World</span></a>
+  <ul class="nav-links">
+    <li><a href="#rassen">Rassen</a></li>
+    <li><a href="#warum">Warum wir</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">🐾 Der ultimative Hunde-Ratgeber</span>
+    <h1>Finde die <em>perfekte Hunderasse</em> für dein Leben</h1>
+    <p>Über 300 Rassen, detaillierte Profile, Erziehungstipps und ein Community, das dich auf deinem Weg begleitet.</p>
+    <a href="#rassen" class="btn">Rassen entdecken &rarr;</a>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num">300+</div><div class="stat-desc">Hunderassen</div></div>
+      <div><div class="stat-num">50k+</div><div class="stat-desc">Zufriedene Leser</div></div>
+      <div><div class="stat-num">1.200+</div><div class="stat-desc">Fachartikel</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-desc">Würden uns empfehlen</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BREEDS -->
+<section class="breeds" id="rassen">
+  <div class="container">
+    <p class="section-label">Beliebte Rassen</p>
+    <h2 class="section-title">Triff deine neuen besten Freunde</h2>
+    <p class="section-sub">Von verspielt bis ruhig – für jeden Lebensstil die passende Rasse.</p>
+
+    <div class="breeds-grid">
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=600&q=80"
+          alt="Labrador Retriever" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Familienhund</span>
+          <h3>Labrador Retriever</h3>
+          <p>Freundlich, geduldig und verspielt – der ideale Familienhund für jedes Zuhause.</p>
+          <div class="breed-traits">
+            <span class="trait">Kinderfreundlich</span>
+            <span class="trait">Leicht erziehbar</span>
+            <span class="trait">Aktiv</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80"
+          alt="Golden Retriever" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Anfänger geeignet</span>
+          <h3>Golden Retriever</h3>
+          <p>Sanft, intelligent und immer gut gelaunt – der Sunshine unter den Hunden.</p>
+          <div class="breed-traits">
+            <span class="trait">Sanftmütig</span>
+            <span class="trait">Intelligent</span>
+            <span class="trait">Loyal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=600&q=80"
+          alt="Beagle" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Kompakt & aktiv</span>
+          <h3>Beagle</h3>
+          <p>Neugierig, fröhlich und voller Energie – perfekt für aktive Menschen und Familien.</p>
+          <div class="breed-traits">
+            <span class="trait">Verspielt</span>
+            <span class="trait">Robust</span>
+            <span class="trait">Sozial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80"
+          alt="Deutscher Schäferhund" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Schutz & Sport</span>
+          <h3>Deutscher Schäferhund</h3>
+          <p>Mutig, treu und hochintelligent – einer der vielseitigsten Hunde der Welt.</p>
+          <div class="breed-traits">
+            <span class="trait">Schutzhund</span>
+            <span class="trait">Trainierbar</span>
+            <span class="trait">Treu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80"
+          alt="Border Collie" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Hochintelligent</span>
+          <h3>Border Collie</h3>
+          <p>Der klügste Hund der Welt braucht viel Beschäftigung – und gibt alles zurück.</p>
+          <div class="breed-traits">
+            <span class="trait">Supersmart</span>
+            <span class="trait">Agility</span>
+            <span class="trait">Energiegeladen</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breed-card">
+        <img class="breed-img"
+          src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600&q=80"
+          alt="Französische Bulldogge" loading="lazy" />
+        <div class="breed-body">
+          <span class="breed-tag">Stadthund</span>
+          <h3>Französische Bulldogge</h3>
+          <p>Gemütlich, verspielt und absolut liebenswert – ideal für die Wohnung in der Stadt.</p>
+          <div class="breed-traits">
+            <span class="trait">Wohnungstauglich</span>
+            <span class="trait">Anhänglich</span>
+            <span class="trait">Entspannt</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="warum">
+  <div class="container">
+    <p class="section-label">Warum DogWorld</p>
+    <h2 class="section-title">Dein verlässlicher Hunde-Begleiter</h2>
+    <p class="section-sub">Wir helfen dir, die richtige Entscheidung für dich und deinen zukünftigen Vierbeiner zu treffen.</p>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🔍</div>
+        <h3>Detaillierte Profile</h3>
+        <p>Charakter, Pflege, Gesundheit, Haltung – alles was du über eine Rasse wissen musst.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🧠</div>
+        <h3>Expertenwissen</h3>
+        <p>Alle Inhalte werden von erfahrenen Hundetrainern und Tierärzten geprüft.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🐶</div>
+        <h3>Rassenvergleich</h3>
+        <p>Finde mit unserem interaktiven Finder die Rasse, die zu deinem Lifestyle passt.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💬</div>
+        <h3>Community</h3>
+        <p>Tausch dich mit tausenden Hundebesitzern aus und teile deine Erfahrungen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="lead" id="newsletter">
+  <div class="container">
+    <p class="section-label">Kostenloser Newsletter</p>
+    <h2 class="section-title">Bleib immer auf dem neuesten Stand</h2>
+    <p class="section-sub">Erhalte wöchentlich Tipps, Rassenprofile und Angebote direkt in dein Postfach.</p>
+
+    <div class="lead-box">
+      <form id="lead-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstname">Vorname *</label>
+            <input type="text" id="firstname" name="firstname" placeholder="Max" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-Mail-Adresse *</label>
+            <input type="email" id="email" name="email" placeholder="max@beispiel.de" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">Jetzt kostenlos anmelden 🐾</button>
+        <p class="form-note">Kein Spam. Jederzeit abmeldbar. Daten werden nicht weitergegeben.</p>
+      </form>
+      <div id="form-success">
+        ✅ Super! Wir haben dir eine Bestätigungsmail gesendet.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 DogWorld &mdash; Alle Rechte vorbehalten &nbsp;|&nbsp;
+    <a href="#">Datenschutz</a> &nbsp;|&nbsp; <a href="#">Impressum</a>
+  </p>
+</footer>
+
+<script>
+  document.getElementById('lead-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const firstname = document.getElementById('firstname').value.trim();
+    const email = document.getElementById('email').value.trim();
+
+    if (!firstname || !email) return;
+
+    try {
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstname, email })
+      });
+    } catch (_) {
+      // API not yet live — still show success for demo
+    }
+
+    document.getElementById('lead-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
